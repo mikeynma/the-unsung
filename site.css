@@ -87,7 +87,6 @@ main > section { padding: 80px 0 0; }
 .shot { position: relative; display: block; overflow: hidden; border: 1px solid var(--border); border-radius: 8px; background: #000; cursor: zoom-in; }
 .shot img { display: block; width: 100%; image-rendering: pixelated; transition: transform 0.2s, opacity 0.2s; }
 .shot:hover img { transform: scale(1.02); opacity: 0.9; }
-.shot::after { content: "Work in progress"; position: absolute; left: 10px; bottom: 10px; padding: 3px 10px; border-radius: 999px; background: rgb(20 13 8 / 0.85); border: 1px solid #6b4a1c; font: 700 0.65rem/1.4 var(--display); letter-spacing: 0.1em; text-transform: uppercase; color: var(--heading); }
 
 /* progress, as a notice pinned up on parchment */
 .notice { position: relative; max-width: 760px; margin-inline: auto; padding: 40px 44px 32px; border-radius: 4px; color: var(--ink);
@@ -187,3 +186,28 @@ kbd { box-shadow: inset 0 -1px 0 var(--border); }
 .hubbar a { display: inline-block; padding: 10px 0; color: var(--muted); text-decoration: none; }
 .hubbar a:hover { color: var(--fg); text-decoration: underline; }
 @media print { .hubbar { display: none; } }
+
+/* How this was made: the cards on the page, and the articles (made/) */
+.reads { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-top: 28px; }
+.read { display: grid; gap: 14px; align-content: start; padding: 16px; color: var(--muted); text-decoration: none; }
+.read img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 100% 0; image-rendering: pixelated; border-radius: 6px; border: 1px solid var(--border); }
+.read b { display: block; font: 600 1.15rem/1.3 var(--display); color: var(--heading); margin-bottom: 6px; }
+.read:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.article { padding: 48px 0 0; }
+.article .wrap { width: min(780px, 100% - 32px); }
+.article h1 { font: 600 clamp(2rem, 5vw, 2.8rem)/1.15 var(--display); color: var(--heading); margin-bottom: 18px; }
+.article h2 { margin: 48px 0 14px; }
+.article .lead { font-size: 1.2rem; font-style: italic; color: var(--heading); }
+.article p, .article li { color: var(--fg); }
+.article li { margin-bottom: 8px; }
+.article .shot { margin: 28px 0; cursor: zoom-in; }
+.back { display: inline-block; margin-bottom: 20px; color: var(--muted); }
+.wide { margin-inline: min(0px, (780px - min(1040px, 100vw - 32px)) / 2); }
+.code { margin: 24px 0 30px; border: 1px solid var(--border); border-radius: var(--radius); background: #0d0805; overflow: hidden; }
+.code figcaption { padding: 9px 16px; border-bottom: 1px solid var(--border); background: var(--card-hi); color: var(--muted); font-size: 0.92rem; }
+.code pre { margin: 0; padding: 16px; overflow-x: auto; font: 0.84rem/1.55 ui-monospace, "Cascadia Mono", Consolas, monospace; tab-size: 8; }
+.code pre code { font: inherit; padding: 0; border: 0; background: none; color: var(--fg); }
+.code .c { color: #a8916e; }
+.code .l { color: var(--primary); }
+.facts { margin: 24px 0; }
+.facts p:last-child { margin: 0; }

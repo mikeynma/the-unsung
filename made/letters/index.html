@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A chronicler's hand: how The Unsung was made</title>
+<meta name="description" content="The Unsung's letters: a chronicler's book hand drawn for one game, proportional and lit from above, on the ZX Spectrum Next's Layer 2. With the Z80N code.">
+<meta property="og:title" content="A chronicler's hand: how The Unsung was made">
+<meta property="og:description" content="The Unsung's letters: a chronicler's book hand drawn for one game, proportional and lit from above, on the ZX Spectrum Next. With the Z80N code.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mikeynma.github.io/the-unsung/made/letters/">
+<meta property="og:image" content="https://mikeynma.github.io/the-unsung/share.jpg">
+<link rel="canonical" href="https://mikeynma.github.io/the-unsung/made/letters/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#140d08">
+<link rel="icon" href="../../favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site.css">
+<script src="/count.js" defer></script>
+</head>
+<body>
+<div class="hubbar"><div class="wrap"><a href="https://mikeynma.github.io/next/">&larr; All ZX Spectrum Next games and demos</a></div></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../"><img src="../../icon.png" width="30" height="30" alt=""><span>The Unsung</span></a>
+    <nav aria-label="Pages">
+      <a href="../../#screens">Screens</a><a href="../../#made">How it's made</a><a href="../../#changes">What's new</a>
+    </nav>
+    <a class="btn btn-sm" href="../../#download">Download</a>
+  </div>
+</header>
+
+<main class="article">
+<div class="wrap">
+<a class="back" href="../../#made">&lsaquo; How this was made</a>
+
+<h1>A chronicler's hand</h1>
+<p class="lead">Until version 1.1, The Unsung spoke in Terminus, a typeface made for programmers' terminals. It was clear, and it had nothing to do with a bard. So we drew the game an alphabet of its own.</p>
+
+<h2>Start from what the game is about</h2>
+<p>The game is about people nobody ever wrote a song about. So imagine someone is finally writing their story down as you play: a chronicle. That gave us the whole look at once. The message panel is a page of vellum. The words are in brown-black ink, the headings in red, the way scribes picked out a heading in red ink. When you choose from a menu, a little pointing hand in the margin marks your choice. A mark like a reversed P, a pilcrow, sits beside the newest line of the story. A red rule runs down the margin of the party's roster.</p>
+<div class="wide"><a class="shot" href="../../shots/page-fiddler.png" data-caption="The Drowned Fiddler's menu, on the chronicle's page: the hand in the margin points at your choice."><img src="../../shots/page-fiddler.png" width="640" height="512" loading="lazy" alt="The whole screen: inside the Drowned Fiddler on the left, a page of pinkish paper on the right listing Tansy's menu in brown ink, a small blue pointing hand beside the chosen line, and the party's roster on paper below"></a></div>
+
+<h2>Three hands, tried on real screens</h2>
+<p>We drew three alphabets, each in two sizes: a narrow one, twelve pixels high, for the panel, and a bigger one for the hero sheets and the spell book. Then we tried each on the game's busiest screens rather than in a neat row by itself, because that's where letters stop being pretty and start being read.</p>
+<div class="wide"><a class="shot" href="../../shots/fonts.png" data-caption="The three candidates, at the size the panel uses."><img src="../../shots/fonts.png" width="990" height="792" loading="lazy" alt="Three pixel alphabets on pinkish paper, each with a red heading: A, the bookplate, upright and engraved; B, the chronicler's hand, round and open; C, the signwriter's brush, slanted and heavy"></a></div>
+<ul>
+<li><b>A, the bookplate,</b> was handsome, and stiff. Its h looked like a b until we gave the stems a second pixel.</li>
+<li><b>C, the signwriter's brush,</b> belonged over the Drowned Fiddler's door. Its H read as an N, and a page of it was tiring.</li>
+<li><b>B, the chronicler's hand,</b> won. It's a humanist book hand, the round script Italian scribes copied the old books in, and the one our own lower case comes from. It's the easiest of the three to read for a whole evening, which in a game this wordy is what matters.</li>
+</ul>
+
+<h2>As wide as each letter is</h2>
+<p>Terminus gave every letter the same width, so an i sat in a gap as wide as an m. The new letters are only as wide as they are: an i moves the pen on four pixels and an m nine. Each letter's width lives in its top row, which is blank in every letter anyway, so it costs no memory at all.</p>
+<p>Numbers are the exception. All ten digits are the same width, so the party's hit points and a hero's scores still line up in columns. Where a line has to hold columns, the roster and the status line, the drawing code keeps a grid six pixels apart: a figure starts at its own cell, and two spaces in a row carry on to the next one.</p>
+
+<h2>Lit from above</h2>
+<p>A flat ink looks printed. Real ink is a little paler where the pen starts and pools darker at the foot of a stroke. So each ink in the game is three colours in a row of the palette, and the letters change down a shade as they're drawn: the top rows in the first, the middle rows in the second, the foot and the tails in the third. The font itself is still one bit a pixel.</p>
+<div class="wide"><a class="shot" href="../../shots/lit.png" data-caption="Close up: each line goes a shade darker after its fourth and seventh rows."><img src="../../shots/lit.png" width="786" height="252" loading="lazy" alt="Three lines of the panel, enlarged: a red heading, a line of brown ink and the chosen line in blue beside the pointing hand, each letter paler at the top and darker at the foot"></a></div>
+<figure class="code"><figcaption>One letter's rows on Layer 2, shortened a little (the screen is column by column, so the next pixel to the right is H + 1)</figcaption><pre tabindex="0" aria-label="Z80N code"><code><span class="c">; DE = the letter's rows, HL = where on the screen, C = how many rows.</span>
+<span class="c">; The ink and paper are written into the two LD (HL) instructions first.</span>
+<span class="l">.row:</span>
+    ld a, (de)          <span class="c">; the row's pixels, the leftmost in bit 7</span>
+    inc de
+    push hl
+<span class="l">.wide:</span>
+    ld b, 8             <span class="c">; (this letter's own width, written in first)</span>
+<span class="l">.px:</span>
+    add a, a
+    jr nc, .paper
+<span class="l">.ink:</span>
+    ld (hl), 0          <span class="c">; (the ink's colour, written in)</span>
+    inc h               <span class="c">; the next column</span>
+    djnz .px
+    jr .next
+<span class="l">.paper:</span>
+    ld (hl), 0          <span class="c">; (the paper's)</span>
+    inc h
+    djnz .px
+<span class="l">.next:</span>
+    pop hl
+    inc l               <span class="c">; the next row</span>
+    dec c
+    ret z
+    ld a, c
+    cp 7                <span class="c">; four rows done, then seven:</span>
+    jr z, .shade
+    cp 4
+    jr nz, .row
+<span class="l">.shade:</span>
+    ld a, (.ink + 1)    <span class="c">; ... the ink goes a shade darker</span>
+    inc a
+    ld (.ink + 1), a
+    jr .row</code></pre></figure>
+<p>It's the same loop as a plain font with a few instructions more a row, and none of them in the loop over the pixels. The hand and the pilcrow are letters too, three spare characters in the font, so the margin costs nothing extra either.</p>
+<p>At night the page dims, as if read by a candle. That's eight colours of the palette swapped as the evening comes on, and swapped back at dawn.</p>
+
+<h2>If you try it</h2>
+<ul>
+<li><b>Test the pairs people mix up</b>, in real lines from the game: h and b, H and N, rn and m, cl and d, 1 and l.</li>
+<li><b>Keep the digits all one width,</b> or no column of numbers will ever line up again.</li>
+<li><b>Leave a margin on the right.</b> Some TVs crop the edge of the picture; our text stops three pixels short of it.</li>
+<li><b>Measure every line.</b> A proportional font makes every line's length a sum, so we measured every message the game can print against the panel.</li>
+</ul>
+<div class="card facts"><p><b>Checked in:</b> JNEXT, on every screen with words on it that we could reach without spoiling anything, and a play-through of all five acts in MAME. <b>Not yet in CSpect or on a real Next.</b></p></div>
+<div class="card facts"><p><b>Yours to use.</b> The code on this page is under the MIT licence: copyright 2026 mikeynma, use it, change it, share it, keep this notice. The game itself, its art and its words are all rights reserved.</p></div>
+<p><a href="../../">Back to the game</a>.</p>
+</div>
+</main>
+
+<footer class="wrap foot">
+  <img src="../../icon.png" width="24" height="24" alt="">
+  <div>
+    <p>The Unsung is a game for the ZX Spectrum Next, written in Z80 assembly, and <a href="https://mikeynma.itch.io/the-unsung">on itch.io</a> too. <a href="https://mikeynma.github.io/">More games for the Next</a>.</p>
+  </div>
+</footer>
+
+<dialog class="lightbox" aria-label="Picture">
+  <figure><div class="lb-view"><img alt=""></div><figcaption></figcaption></figure>
+  <div class="lb-zoom" role="group" aria-label="Zoom">
+    <button type="button" class="lb-out" aria-label="Zoom out">&minus;</button>
+    <button type="button" class="lb-fit" aria-label="Fit it to the screen">Fit</button>
+    <button type="button" class="lb-in" aria-label="Zoom in">+</button>
+  </div>
+  <button class="lb-btn lb-prev" type="button" aria-label="Previous picture">&lsaquo;</button>
+  <button class="lb-btn lb-next" type="button" aria-label="Next picture">&rsaquo;</button>
+  <button class="lb-btn lb-close" type="button" autofocus aria-label="Close">&times;</button>
+</dialog>
+<script src="../../site.js"></script>
+</body>
+</html>
